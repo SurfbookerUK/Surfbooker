@@ -1283,3 +1283,59 @@ a.property-card:hover {
 .property-feature-grid figure { margin: 0; }
 .property-feature-grid img { width: 100%; height: auto; display: block; border-radius: 12px; }
 @media (min-width: 800px) { .property-feature-grid { grid-template-columns: 1fr 1fr; } .property-feature-reverse .property-feature-grid figure { order: -1; } }
+
+/* Rwts-style hero: name in a title row, address underneath, back link at the bottom of the hero */
+.accommodation-hero .property-hero-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+
+.accommodation-hero .property-hero-title-row h1 {
+  margin-bottom: 0;
+}
+
+.accommodation-hero-content .property-hero-address.property-hero-address-below {
+  display: block;
+  margin: .6rem 0 0;
+  padding: 0;
+  background: none;
+  color: #fff;
+  font-size: .74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.accommodation-hero .property-back-row.property-hero-back {
+  position: absolute;
+  bottom: 28px;
+  left: max(16px, calc((100% - 1180px) / 2));
+  z-index: 3;
+  padding: 0;
+}
+
+.accommodation-hero .property-back-row.property-hero-back a {
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .accommodation-hero-content .property-hero-address.property-hero-address-below {
+    font-size: .6rem;
+    letter-spacing: .1em;
+  }
+
+  .accommodation-hero .property-back-row.property-hero-back {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .accommodation-hero .property-back-row.property-hero-back a {
+    font-size: .72rem;
+  }
+}

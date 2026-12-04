@@ -878,7 +878,7 @@ export const accommodationProperties = [
     accommodation: "Fully equipped kitchens, private balconies, Smart TVs and super-fast Wi-Fi",
     suitableFor: "Couples, families and guests travelling with dogs",
     overview: "Self-catering apartments for couples, families and coastal breaks in Westward Ho!.",
-    overviewDetail: "Westbeach Holiday Apartments provides self-catering stays with fully equipped kitchens, private balconies, Smart TVs and super-fast Wi-Fi. The apartments are suitable for couples, families and guests travelling with dogs. They are in the centre of Westward Ho!, moments from the beach and from the village's seaside bars, restaurants and tea-rooms. Westward Ho! was built in the 1860s as a Victorian seaside resort and keeps much of that character. The village sits in the North Devon Surfing Reserve, about 30 km of coastline running from Saunton, Croyde, Putsborough and Woolacombe round to Sandymouth, Bude and Widemouth Bay, with many of those beaches within a 30-minute drive. The beach is Blue Flag award winning.",
+    overviewDetail: "Westbeach Holiday Apartments provides self-catering stays with fully equipped kitchens, private balconies, Smart TVs and super-fast Wi-Fi. The apartments are suitable for couples, families and guests travelling with dogs. They are in the centre of Westward Ho!, moments from the beach and from the village's seaside bars, restaurants and tea-rooms. Westward Ho! was built in the 1860s as a Victorian seaside resort and keeps much of that character. Westward Ho! is within reach of North Devon's World Surfing Reserve beaches at Saunton, Croyde and Woolacombe, and of Bude and Widemouth Bay over the Cornish border. The beach is Blue Flag award winning.",
     surfTripFit: "Flexible self-catering stays for beach days, surf sessions and exploring North Devon.",
     heroImage: "/images/Westward Ho Accomodation.jpg",
     heroImageAlt: "Westward Ho! beach in North Devon, representing the location of Westbeach Holiday Apartments",
@@ -1605,6 +1605,11 @@ function renderAccommodationRegionPage(region) {
 }
 
 // Stays with hand-built pages (not in the property data) that still belong on their area page.
+// Stays whose hero matches the Rwts layout: name in a title row, address underneath, back link in the hero.
+const HERO_TITLE_ROW_STAYS = {
+  "the-godolphin-arms-marazion": "West End, Marazion TR17 0EN"
+};
+
 const HAND_BUILT_STAYS = {
   "broad-haven": [{
     name: "Rwts Rooms and Resto", href: "/accommodation/stays/rwts-rooms-and-resto/",
@@ -1768,7 +1773,7 @@ function renderOwnerPage() {
   });
 }
 
-function renderPage({ path, title, description, h1, eyebrow, intro, image, imageAlt, placeholder = false, heroPlaceholder = false, heroBadge = "", heroAddress = "", breadcrumbs, content, bodyClass = "", structuredData = [] }) {
+function renderPage({ path, title, description, h1, eyebrow, intro, image, imageAlt, placeholder = false, heroPlaceholder = false, heroBadge = "", heroAddress = "", heroTitleRow = false, heroBack = "", breadcrumbs, content, bodyClass = "", structuredData = [] }) {
   const absoluteImage = `${baseUrl}${image}`;
   const breadcrumbLd = {
     "@type": "BreadcrumbList",
@@ -1834,10 +1839,11 @@ function renderPage({ path, title, description, h1, eyebrow, intro, image, image
       <a class="accommodation-hero-logo" href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker"></a>
       <div class="accommodation-hero-content">
         ${placeholder ? '<span class="placeholder-badge">Surfbooker coastal guide image</span>' : ""}
-        ${heroAddress ? `<p class="section-label property-hero-address">${escapeHtml(heroAddress)}</p>` : ""}
-        <h1>${escapeHtml(h1)}</h1>
+        ${heroAddress && !heroTitleRow ? `<p class="section-label property-hero-address">${escapeHtml(heroAddress)}</p>` : ""}
+        ${heroTitleRow ? `<div class="property-hero-title-row"><h1>${escapeHtml(h1)}</h1></div>${heroAddress ? `<p class="section-label property-hero-address property-hero-address-below">${escapeHtml(heroAddress)}</p>` : ""}` : `<h1>${escapeHtml(h1)}</h1>`}
         ${intro ? `<p>${escapeHtml(intro)}</p>` : ""}
       </div>
+      ${heroBack}
     </section>
     <div class="accommodation-content">${content}</div>
   </main>
@@ -2135,6 +2141,7 @@ export function renderAccommodationPropertyPage(property) {
   }).join("");
   const nearbyDestinationSection = nearbyAreas.length ? `<section class="accommodation-section"><div class="accommodation-section-heading"><p class="section-label">Nearby accommodation</p><h2>Compare neighbouring bases.</h2></div><div class="base-link-grid">${nearbyAreas.map((nearbyArea) => `<a class="base-link" href="/accommodation/${nearbyArea.slug}/"><span>${escapeHtml(nearbyArea.name)}</span><small>${escapeHtml(nearbyArea.localFeel)}</small></a>`).join("")}</div></section>` : "";
   const isRoyalHotel = property.slug === "the-royal-hotel-bideford";
+  const backRow = (className) => `<div class="${className}"><a href="/accommodation/${property.areaSlug}/">← Back to ${escapeHtml(area?.name || property.location)} stays</a></div>`;
   const page = renderPage({
     path,
     title: property.pageTitle,
@@ -2146,11 +2153,13 @@ export function renderAccommodationPropertyPage(property) {
     imageAlt: property.heroImageAlt,
     heroPlaceholder: Boolean(property.heroPlaceholder),
     heroBadge: (property.review && property.review.length) ? "Stayed & reviewed by Surfbooker" : "Review pending",
-    heroAddress: isRoyalHotel ? "Barnstaple Street, Bideford, Devon EX39 4AE" : "",
+    heroAddress: isRoyalHotel ? "Barnstaple Street, Bideford, Devon EX39 4AE" : (HERO_TITLE_ROW_STAYS[property.slug] || ""),
+    heroTitleRow: Boolean(HERO_TITLE_ROW_STAYS[property.slug]),
+    heroBack: HERO_TITLE_ROW_STAYS[property.slug] ? backRow("property-back-row property-hero-back") : "",
     bodyClass: `accommodation-property-page${isRoyalHotel ? " rwts-property-page" : ""}`,
     breadcrumbs: [["Home", "/"], ["Accommodation", "/accommodation/"], [region?.name || "Accommodation", `/accommodation/${area?.regionSlug || "devon"}/`], [area?.name || property.location, `/accommodation/${property.areaSlug}/`], [property.name, path]],
     structuredData: property.status === "verified" ? [lodgingSchema, ...(faqSchema ? [faqSchema] : [])] : [],
-    content: isRoyalHotel ? renderRoyalHotelContent(property, enquirySection) : `<div class="property-page-content"><div class="property-back-row"><a href="/accommodation/${property.areaSlug}/">← Back to ${escapeHtml(area?.name || property.location)} stays</a></div>${statusSection}<section class="accommodation-section"><p class="section-label">At a glance</p><h2>Practical property details.</h2><dl class="fact-grid property-fact-grid">${detailRows.map(([label, value]) => renderFact(label, value)).join("")}</dl></section>${editorialSections}${collectionSection}${cardSections}${faqSection}${reviewSection}${gallerySection}<section class="accommodation-section"><p class="section-label">Surf beaches nearby</p><h2>Connect the stay with local surf information.</h2>${renderPlanCards(propertyPlanLinks(area))}</section>${relatedPropertySection}${nearbyDestinationSection}${enquirySection}<section class="accommodation-section property-information-note" aria-label="Property information note"><p>${property.status === "verified" ? "Property details are based on verified source information." : property.researchStatus === "researched" ? "Please check facilities and policies directly with the property when you enquire." : ""} An enquiry does not confirm live availability, a booking or payment.</p></section></div>`
+    content: isRoyalHotel ? renderRoyalHotelContent(property, enquirySection) : `<div class="property-page-content">${HERO_TITLE_ROW_STAYS[property.slug] ? "" : backRow("property-back-row")}${statusSection}<section class="accommodation-section"><p class="section-label">At a glance</p><h2>Practical property details.</h2><dl class="fact-grid property-fact-grid">${detailRows.map(([label, value]) => renderFact(label, value)).join("")}</dl></section>${editorialSections}${collectionSection}${cardSections}${faqSection}${reviewSection}${gallerySection}<section class="accommodation-section"><p class="section-label">Surf beaches nearby</p><h2>Connect the stay with local surf information.</h2>${renderPlanCards(propertyPlanLinks(area))}</section>${relatedPropertySection}${nearbyDestinationSection}${enquirySection}<section class="accommodation-section property-information-note" aria-label="Property information note"><p>${property.status === "verified" ? "Property details are based on verified source information." : property.researchStatus === "researched" ? "Please check facilities and policies directly with the property when you enquire." : ""} An enquiry does not confirm live availability, a booking or payment.</p></section></div>`
   });
   return page;
 }
