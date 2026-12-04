@@ -58,7 +58,7 @@ export const destinations = [
     lessons: {
       intro: "Haven Sports on the seafront is the village's watersports shop.",
       providers: [
-        { name: "Haven Sports", type: "Watersports shop", url: "https://www.coastalcottages.co.uk/pembrokeshire/towns-and-villages/broad-haven/broad-haven-guide/", note: "Seafront watersports shop that can point you to the surf schools visiting Broad Haven. Ask in store about current hire and lessons." }
+        { name: "Haven Sports", type: "Watersports shop", note: "Seafront watersports shop that can point you to the surf schools visiting Broad Haven. Ask in store about current hire and lessons." }
       ],
       text: ["Surf schools in this part of Pembrokeshire often choose between Broad Haven and Newgale on the day depending on the swell, so check the meeting beach when you book."]
     },
@@ -118,7 +118,6 @@ export const destinations = [
     sources: [
       { label: "Pembrokeshire Coast National Park — Broad Haven North", url: "https://www.pembrokeshirecoast.wales/things-to-do/outdoor-activities/beaches/find-a-beach/broad-haven-north/" },
       { label: "Pembrokeshire County Council — summer beach dog bans", url: "https://www.pembrokeshire.gov.uk/dog-control/summer-beach-bans" },
-      { label: "Coastal Cottages — Broad Haven village guide", url: "https://www.coastalcottages.co.uk/pembrokeshire/towns-and-villages/broad-haven/broad-haven-guide/" },
       { label: "YHA Broad Haven", url: "https://www.yha.org.uk/hostel/yha-broad-haven" },
       { label: "RNLI — find a lifeguarded beach", url: "https://rnli.org/find-my-nearest/lifeguarded-beaches" }
     ]
