@@ -236,7 +236,7 @@ function renderPage({ rel, type, d, research, captured, pages }) {
     ...itemList,
     ...(faqs.length ? [faqLd(faqs)] : [])
   ];
-  const jumpNav = `<nav class="dg-jump" aria-label="Page sections"><div class="shell">${jump.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join("")}</div></nav>`;
+  const jumpNav = ""; // section jump links removed site-wide (owner request, Dec 2026)
   const glance = d.glance?.length ? `<div class="dg-glance-wrap"><div class="shell"><dl class="dg-glance">${d.glance.slice(0, 4).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${md(v)}</dd></div>`).join("")}</dl></div></div>` : "";
   const stayLink = accommodation ? { href: accommodation, label: `Explore accommodation near ${short}` } : null;
 

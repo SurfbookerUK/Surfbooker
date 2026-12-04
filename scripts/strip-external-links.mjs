@@ -2,9 +2,12 @@
 // Link text stays on the page; call-to-action links ("Visit website", "Official site") are removed entirely.
 // Kept: surfbooker.com / surfbooker.co.uk, mailto:, tel:, and the licence and Wikimedia Commons credits on
 // /image-credits/ (the Creative Commons licences require that attribution link).
+// Also removes website tags (<span class="sb-domain">example.com</span>) so no other site is named that way.
+// Approved links (scripts/lib/approved-links.mjs) are kept on the page they were approved for.
 // Safe to run repeatedly.
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { isApprovedLink } from "./lib/approved-links.mjs";
 
 const root = process.cwd();
 const SKIP_DIRS = new Set([".git", ".vscode", ".openai", "node_modules", "scripts", "data", "docs", "dist", "outputs", "netlify"]);
@@ -21,7 +24,7 @@ const files = [];
   }
 })(root);
 
-let pages = 0, unwrapped = 0, removed = 0;
+let pages = 0, unwrapped = 0, removed = 0, tags = 0;
 const domains = new Map();
 for (const f of files) {
   const rel = relative(root, f).split("\\").join("/");
@@ -31,7 +34,7 @@ for (const f of files) {
   const out = html.replace(ANCHOR, (m, pre, q, href, post, inner) => {
     let host;
     try { host = new URL(href.startsWith("//") ? "https:" + href : href).hostname; } catch { return m; }
-    if (OWN.test(host)) return m;
+    if (OWN.test(host) || isApprovedLink(rel, href)) return m;
     changed = true;
     domains.set(host, (domains.get(host) || 0) + 1);
     const text = inner.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim();
@@ -39,7 +42,8 @@ for (const f of files) {
     unwrapped++;
     return inner;
   });
-  if (changed && out !== html) { writeFileSync(f, out); pages++; }
+  const cleaned = out.replace(/<span class="sb-domain">[^<]*<\/span>/g, () => { changed = true; tags++; return "<span></span>"; });
+  if (changed && cleaned !== html) { writeFileSync(f, cleaned); pages++; }
 }
 const top = [...domains].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([d, n]) => `${d} (${n})`).join(", ");
-console.log(`External links: ${unwrapped} unwrapped to plain text, ${removed} removed, across ${pages} pages.${top ? " Top: " + top : ""}`);
+console.log(`External links: ${unwrapped} unwrapped to plain text, ${removed} removed, ${tags} website tags removed, across ${pages} pages.${top ? " Top: " + top : ""}`);

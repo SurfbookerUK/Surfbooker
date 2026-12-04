@@ -247,7 +247,7 @@ function renderGuide(d) {
 
   const glance = d.glance?.length ? `
 <div class="dg-glance-wrap"><div class="shell"><dl class="dg-glance">${d.glance.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${md(v)}</dd></div>`).join("")}</dl></div></div>` : "";
-  const jumpNav = `<nav class="dg-jump" aria-label="${esc(d.name)} sections"><div class="shell">${jump.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join("")}</div></nav>`;
+  const jumpNav = ""; // section jump links removed site-wide (owner request, Dec 2026)
 
   const jsonLd = [
     breadcrumbLd(crumbs),

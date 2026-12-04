@@ -208,3 +208,8 @@ a.nearby-card:hover { background: rgba(255, 255, 255, 0.12); }
 .burrows-credit {
   display: none !important;
 }
+
+/* Section jump links removed site-wide. */
+.dg-jump {
+  display: none !important;
+}

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { accommodationAreas, publicAccommodationProperties } from "./build-accommodation.mjs";
+import { isApprovedLink } from "./lib/approved-links.mjs";
 
 const rootDir = process.cwd();
 const baseUrl = "https://surfbooker.com";
@@ -121,6 +122,7 @@ for (const file of htmlFiles) {
   // The image-credits page must link to each photo's source and licence (a condition of the Creative Commons licences).
   for (const m of html.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"/g)) {
     if (rel.replace(/\\/g, "/").startsWith("image-credits/")) continue;
+    if (isApprovedLink(rel, m[1])) continue;
     if (!/^https?:\/\/(www\.)?surfbooker\.com/.test(m[1])) failures.push(`${rel}: links to another website: ${m[1]}`);
   }
   for (const anchor of extractAnchors(html)) {
@@ -329,7 +331,7 @@ for (const file of htmlFiles) {
     }
   }
 
-  if ((rel.startsWith("accommodation/") || rel === "list-your-accommodation/index.html") && /<a\b[^>]*href="https?:\/\//i.test(html)) {
+  if ((rel.startsWith("accommodation/") || rel === "list-your-accommodation/index.html") && [...html.matchAll(/<a\b[^>]*href="(https?:\/\/[^"]+)"/gi)].some((m) => !isApprovedLink(rel, m[1]))) {
     failures.push(`${rel}: external links must not appear on public accommodation pages`);
   }
 
