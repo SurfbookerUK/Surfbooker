@@ -33502,6 +33502,48 @@
       "credit": "Rwts Rooms and Resto",
       "place": "Rwts Rooms and Resto",
       "notes": "Photo supplied for the Surfbooker Rwts listing."
+    },
+    "guides/surfing-broad-haven/broad-haven-hero.jpg": {
+      "status": "cleared",
+      "sourceType": "owner-supplied",
+      "credit": "Surfbooker",
+      "place": "Broad Haven",
+      "notes": "Surfbooker's own photo, used in the Broad Haven guide."
+    },
+    "guides/surfing-broad-haven/broad-haven-low-tide.jpg": {
+      "status": "cleared",
+      "sourceType": "owner-supplied",
+      "credit": "Surfbooker",
+      "place": "Broad Haven",
+      "notes": "Surfbooker's own photo, used in the Broad Haven guide."
+    },
+    "guides/surfing-broad-haven/broad-haven-north-end.jpg": {
+      "status": "cleared",
+      "sourceType": "owner-supplied",
+      "credit": "Surfbooker",
+      "place": "Broad Haven",
+      "notes": "Surfbooker's own photo, used in the Broad Haven guide."
+    },
+    "guides/surfing-broad-haven/broad-haven-ramp-south.jpg": {
+      "status": "cleared",
+      "sourceType": "owner-supplied",
+      "credit": "Surfbooker",
+      "place": "Broad Haven",
+      "notes": "Surfbooker's own photo, used in the Broad Haven guide."
+    },
+    "guides/surfing-broad-haven/broad-haven-panorama.jpg": {
+      "status": "cleared",
+      "sourceType": "owner-supplied",
+      "credit": "Surfbooker",
+      "place": "Broad Haven",
+      "notes": "Surfbooker's own photo, used in the Broad Haven guide."
+    },
+    "guides/surfing-broad-haven/rwts-listing.jpg": {
+      "status": "cleared",
+      "sourceType": "owner-supplied",
+      "credit": "Surfbooker",
+      "place": "Rwts Rooms and Resto",
+      "notes": "Surfbooker's own photo, used in the Broad Haven guide."
     }
   }
 }
