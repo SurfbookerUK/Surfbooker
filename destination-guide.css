@@ -200,3 +200,11 @@ a.nearby-card:hover { background: rgba(255, 255, 255, 0.12); }
   .hub-grid .listing-card p { font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
 @media (max-width: 380px) { .hub-grid { grid-template-columns: 1fr; } }
+
+/* Photo credits are listed on /image-credits/ (linked in the footer), not shown on pages. */
+.dg-hero-credit,
+.dg-credits,
+.sb-footer-credit,
+.burrows-credit {
+  display: none !important;
+}

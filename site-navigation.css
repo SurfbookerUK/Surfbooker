@@ -266,3 +266,11 @@ header.hero > .sb-primary-nav {
 .sb-hub-table table { border-radius: 14px; overflow: hidden; }
 .sb-hub-table a { color: #0f2a33; font-weight: 600; }
 .sb-domain { font-size: 13px; color: #4b6268; word-break: break-all; }
+
+/* Photo credits are listed on /image-credits/ (linked in the footer), not shown on pages. */
+.dg-hero-credit,
+.dg-credits,
+.sb-footer-credit,
+.burrows-credit {
+  display: none !important;
+}
