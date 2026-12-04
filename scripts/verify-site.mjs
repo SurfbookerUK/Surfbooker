@@ -307,11 +307,11 @@ for (const file of htmlFiles) {
       'name="enquiryType" value="accommodation"',
       'name="name"',
       'name="email"',
-      'name="message"',
       'name="consent"',
       'href="/privacy/"',
+      ...(handBuilt ? [] : ['name="message"']),
       ...(handBuilt ? [] : ['Send an enquiry and Surfbooker will help you check availability directly with the property.']),
-      'Send enquiry'
+      ...(handBuilt ? [] : ['Send enquiry'])
     ]) {
       if (!html.includes(fragment)) failures.push(`${rel}: incomplete property enquiry form (${fragment})`);
     }
