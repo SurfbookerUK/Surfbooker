@@ -1284,16 +1284,28 @@ a.property-card:hover {
 .property-feature-grid img { width: 100%; height: auto; display: block; border-radius: 12px; }
 @media (min-width: 800px) { .property-feature-grid { grid-template-columns: 1fr 1fr; } .property-feature-reverse .property-feature-grid figure { order: -1; } }
 
-/* Rwts-style hero: name in a title row, address underneath, back link at the bottom of the hero */
+/* Stay pages: same hero and intro layout as the Rwts page (applied by scripts/apply-stay-layout.mjs) */
+.accommodation-hero.stay-layout-hero {
+  min-height: 0;
+  height: 520px;
+}
+
+.stay-layout-hero .accommodation-hero-content {
+  top: auto;
+  bottom: 118px;
+}
+
+.stay-layout-hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: .95;
+}
+
 .accommodation-hero .property-hero-title-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .6rem;
-}
-
-.accommodation-hero .property-hero-title-row h1 {
-  margin-bottom: 0;
 }
 
 .accommodation-hero-content .property-hero-address.property-hero-address-below {
@@ -1310,32 +1322,176 @@ a.property-card:hover {
   white-space: normal;
 }
 
-.accommodation-hero .property-back-row.property-hero-back {
+.stay-hero-nav {
   position: absolute;
   bottom: 28px;
   left: max(16px, calc((100% - 1180px) / 2));
-  z-index: 3;
+  right: max(16px, calc((100% - 1180px) / 2));
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stay-hero-nav .property-back-row.stay-hero-back {
   padding: 0;
 }
 
-.accommodation-hero .property-back-row.property-hero-back a {
+.stay-hero-nav .property-back-row.stay-hero-back a {
   color: #fff;
   font-size: .85rem;
   font-weight: 600;
 }
 
+.stay-hero-avail {
+  display: flex;
+  align-items: flex-end;
+  gap: .6rem;
+  margin-left: auto;
+}
+
+.stay-hero-field {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+
+.stay-hero-field > span {
+  display: block;
+  margin: 0 0 .35rem 14px;
+  color: #fff;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.stay-hero-date {
+  display: block;
+  box-sizing: border-box;
+  width: 7.6rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accommodation-navy);
+  font: inherit;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+.stay-hero-avail-btn {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 2rem;
+  padding: 0 .9rem;
+  border-radius: 999px;
+  background: #0d8ea6;
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.stay-hero-avail-btn:hover,
+.stay-hero-avail-btn:focus-visible {
+  background: #0b4f8a;
+}
+
+.accommodation-section.stay-intro {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.stay-intro p {
+  max-width: none;
+}
+
+.stay-intro-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 1.5rem;
+}
+
+.stay-intro-photos-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stay-intro-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
 @media (max-width: 700px) {
+  .accommodation-hero.stay-layout-hero {
+    height: 420px;
+  }
+
+  .stay-layout-hero .accommodation-hero-content {
+    top: auto;
+    bottom: 104px;
+  }
+
+  .stay-layout-hero h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  }
+
   .accommodation-hero-content .property-hero-address.property-hero-address-below {
     font-size: .6rem;
     letter-spacing: .1em;
   }
 
-  .accommodation-hero .property-back-row.property-hero-back {
+  .stay-hero-nav {
     bottom: 14px;
     left: 14px;
+    right: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .9rem;
   }
 
-  .accommodation-hero .property-back-row.property-hero-back a {
+  .stay-hero-nav .property-back-row.stay-hero-back a {
     font-size: .72rem;
+  }
+
+  .stay-hero-avail {
+    width: 100%;
+    gap: .3rem;
+    margin-left: 0;
+  }
+
+  .stay-hero-field > span {
+    margin-left: 8px;
+    font-size: .5rem;
+  }
+
+  .stay-hero-date {
+    width: 5.6rem;
+    height: 1.9rem;
+    padding: 0 .45rem;
+    font-size: .58rem;
+  }
+
+  .stay-hero-avail-btn {
+    height: 1.9rem;
+    padding: 0 .6rem;
+    font-size: .6rem;
+  }
+
+  .stay-intro-photos {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

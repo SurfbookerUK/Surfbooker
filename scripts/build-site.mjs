@@ -10,6 +10,7 @@ import {
 } from "../data/cornwall-expansion.mjs";
 import { applyVisitorChrome } from "./apply-visitor-chrome.mjs";
 import { accommodationAreas, buildAccommodationPages } from "./build-accommodation.mjs";
+import { applyStayLayout } from "./apply-stay-layout.mjs";
 
 const destinationIntros = new Map((await loadDestinations()).map((d) => [d.slug, d.heroIntro]));
 const rootDir = process.cwd();
@@ -2576,6 +2577,7 @@ function build() {
   }
 
   buildAccommodationPages(rootDir);
+  applyStayLayout(rootDir);
 
   write("404.html", renderNotFoundPage());
   write("robots.txt", renderRobots());

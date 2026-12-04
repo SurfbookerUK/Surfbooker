@@ -1605,11 +1605,6 @@ function renderAccommodationRegionPage(region) {
 }
 
 // Stays with hand-built pages (not in the property data) that still belong on their area page.
-// Stays whose hero matches the Rwts layout: name in a title row, address underneath, back link in the hero.
-const HERO_TITLE_ROW_STAYS = {
-  "the-godolphin-arms-marazion": "West End, Marazion TR17 0EN"
-};
-
 const HAND_BUILT_STAYS = {
   "broad-haven": [{
     name: "Rwts Rooms and Resto", href: "/accommodation/stays/rwts-rooms-and-resto/",
@@ -1773,7 +1768,7 @@ function renderOwnerPage() {
   });
 }
 
-function renderPage({ path, title, description, h1, eyebrow, intro, image, imageAlt, placeholder = false, heroPlaceholder = false, heroBadge = "", heroAddress = "", heroTitleRow = false, heroBack = "", breadcrumbs, content, bodyClass = "", structuredData = [] }) {
+function renderPage({ path, title, description, h1, eyebrow, intro, image, imageAlt, placeholder = false, heroPlaceholder = false, heroBadge = "", heroAddress = "", breadcrumbs, content, bodyClass = "", structuredData = [] }) {
   const absoluteImage = `${baseUrl}${image}`;
   const breadcrumbLd = {
     "@type": "BreadcrumbList",
@@ -1839,11 +1834,10 @@ function renderPage({ path, title, description, h1, eyebrow, intro, image, image
       <a class="accommodation-hero-logo" href="/" aria-label="Surfbooker home"><img src="/images/brand/logo-transparent-fbs.png" alt="Surfbooker"></a>
       <div class="accommodation-hero-content">
         ${placeholder ? '<span class="placeholder-badge">Surfbooker coastal guide image</span>' : ""}
-        ${heroAddress && !heroTitleRow ? `<p class="section-label property-hero-address">${escapeHtml(heroAddress)}</p>` : ""}
-        ${heroTitleRow ? `<div class="property-hero-title-row"><h1>${escapeHtml(h1)}</h1></div>${heroAddress ? `<p class="section-label property-hero-address property-hero-address-below">${escapeHtml(heroAddress)}</p>` : ""}` : `<h1>${escapeHtml(h1)}</h1>`}
+        ${heroAddress ? `<p class="section-label property-hero-address">${escapeHtml(heroAddress)}</p>` : ""}
+        <h1>${escapeHtml(h1)}</h1>
         ${intro ? `<p>${escapeHtml(intro)}</p>` : ""}
       </div>
-      ${heroBack}
     </section>
     <div class="accommodation-content">${content}</div>
   </main>
@@ -2153,13 +2147,11 @@ export function renderAccommodationPropertyPage(property) {
     imageAlt: property.heroImageAlt,
     heroPlaceholder: Boolean(property.heroPlaceholder),
     heroBadge: (property.review && property.review.length) ? "Stayed & reviewed by Surfbooker" : "Review pending",
-    heroAddress: isRoyalHotel ? "Barnstaple Street, Bideford, Devon EX39 4AE" : (HERO_TITLE_ROW_STAYS[property.slug] || ""),
-    heroTitleRow: Boolean(HERO_TITLE_ROW_STAYS[property.slug]),
-    heroBack: HERO_TITLE_ROW_STAYS[property.slug] ? backRow("property-back-row property-hero-back") : "",
+    heroAddress: isRoyalHotel ? "Barnstaple Street, Bideford, Devon EX39 4AE" : "",
     bodyClass: `accommodation-property-page${isRoyalHotel ? " rwts-property-page" : ""}`,
     breadcrumbs: [["Home", "/"], ["Accommodation", "/accommodation/"], [region?.name || "Accommodation", `/accommodation/${area?.regionSlug || "devon"}/`], [area?.name || property.location, `/accommodation/${property.areaSlug}/`], [property.name, path]],
     structuredData: property.status === "verified" ? [lodgingSchema, ...(faqSchema ? [faqSchema] : [])] : [],
-    content: isRoyalHotel ? renderRoyalHotelContent(property, enquirySection) : `<div class="property-page-content">${HERO_TITLE_ROW_STAYS[property.slug] ? "" : backRow("property-back-row")}${statusSection}<section class="accommodation-section"><p class="section-label">At a glance</p><h2>Practical property details.</h2><dl class="fact-grid property-fact-grid">${detailRows.map(([label, value]) => renderFact(label, value)).join("")}</dl></section>${editorialSections}${collectionSection}${cardSections}${faqSection}${reviewSection}${gallerySection}<section class="accommodation-section"><p class="section-label">Surf beaches nearby</p><h2>Connect the stay with local surf information.</h2>${renderPlanCards(propertyPlanLinks(area))}</section>${relatedPropertySection}${nearbyDestinationSection}${enquirySection}<section class="accommodation-section property-information-note" aria-label="Property information note"><p>${property.status === "verified" ? "Property details are based on verified source information." : property.researchStatus === "researched" ? "Please check facilities and policies directly with the property when you enquire." : ""} An enquiry does not confirm live availability, a booking or payment.</p></section></div>`
+    content: isRoyalHotel ? renderRoyalHotelContent(property, enquirySection) : `<div class="property-page-content">${backRow("property-back-row")}${statusSection}<section class="accommodation-section"><p class="section-label">At a glance</p><h2>Practical property details.</h2><dl class="fact-grid property-fact-grid">${detailRows.map(([label, value]) => renderFact(label, value)).join("")}</dl></section>${editorialSections}${collectionSection}${cardSections}${faqSection}${reviewSection}${gallerySection}<section class="accommodation-section"><p class="section-label">Surf beaches nearby</p><h2>Connect the stay with local surf information.</h2>${renderPlanCards(propertyPlanLinks(area))}</section>${relatedPropertySection}${nearbyDestinationSection}${enquirySection}<section class="accommodation-section property-information-note" aria-label="Property information note"><p>${property.status === "verified" ? "Property details are based on verified source information." : property.researchStatus === "researched" ? "Please check facilities and policies directly with the property when you enquire." : ""} An enquiry does not confirm live availability, a booking or payment.</p></section></div>`
   });
   return page;
 }
