@@ -1,6 +1,6 @@
 [build]
-  publish = "."
-  command = "node scripts/netlify-build.mjs"
+  publish = "dist"
+  command = "echo prebuilt release test"
   functions = "netlify/functions"
 
 [build.environment]
@@ -13,6 +13,7 @@
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
+    X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
